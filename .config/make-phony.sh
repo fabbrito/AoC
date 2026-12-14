@@ -20,7 +20,7 @@ done < <(make -pRrq -f Makefile : 2>/dev/null)
 # A bracket class inline reads as the closing `]]` to some parsers.
 documented='^([a-zA-Z_-]+):.*##'
 missing=()
-for file in Makefile .config/make/*.mk; do
+for file in Makefile .config/make/*.mk ./*/solve.mk; do
 	[[ -f $file ]] || continue
 	while IFS= read -r line; do
 		[[ $line =~ $documented ]] || continue

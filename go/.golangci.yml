@@ -16,4 +16,4 @@ linters:
     gocritic:
       enabled-tags: [diagnostic, style, performance]
 formatters:
-  enable: [gofmt, goimports]
+  enable: [gofmt]

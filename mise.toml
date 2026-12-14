@@ -1,4 +1,5 @@
-# This repo's own tools; the gate's are repokit's copies in .config/mise/conf.d/.
+# Tool pins are per lane, in .config/mise/conf.d/: repokit's copies and this
+# repo's own.
 # Pinned: a tool that drifts turns a green tree red with no edit. A bump is a
 # version here and `make deps`.
 min_version = "2026.9"

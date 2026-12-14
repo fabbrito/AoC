@@ -16,6 +16,11 @@ if [[ -z $lang || -z $year || -z $day ]]; then
 	exit 1
 fi
 
+if [[ ! $year =~ ^20[0-9]{2}$ ]]; then
+	echo 'year must be 20xx' >&2
+	exit 1
+fi
+
 if [[ ! $day =~ ^[0-9]+$ ]] || ((10#$day < 1 || 10#$day > 25)); then
 	echo 'day must be 1-25' >&2
 	exit 1
@@ -41,12 +46,24 @@ scaffold() {
 
 templates=$root/$lang/templates
 
+# A Rust year is a crate and a workspace member; the list ends with "aoc".
+new_crate() {
+	local workspace manifest
+	workspace=$(<"$root/rust/Cargo.toml") || exit 1
+	if [[ $workspace != *'"aoc"]'* ]]; then
+		echo "cannot add $year to rust/Cargo.toml's members" >&2
+		exit 1
+	fi
+	manifest=$(<"$templates/Cargo.toml.tmpl") || exit 1
+	mkdir -p "$root/rust/$year/src/bin" || exit 1
+	echo "${manifest//YEARNUM/$year}" >"$root/rust/$year/Cargo.toml" || exit 1
+	echo "${workspace/'"aoc"]'/"\"$year\", \"aoc\"]"}" >"$root/rust/Cargo.toml" || exit 1
+	echo "created: crate aoc$year"
+}
+
 case $lang in
 	rust)
-		if [[ ! -d $root/rust/$year ]]; then
-			echo "no crate for $year - add it to rust/Cargo.toml first" >&2
-			exit 1
-		fi
+		[[ -d $root/rust/$year ]] || new_crate
 		scaffold "$templates/day.rs" "$root/rust/$year/src/bin/day$padded.rs"
 		;;
 	python)

@@ -46,4 +46,4 @@ make upgrade              # bump pins and deps, then fmt, check, test
 
 Paste the puzzle input into `inputs/<year>/dayNN.txt`.
 
-A new Rust year needs a crate in `rust/Cargo.toml`; Python and Go need nothing.
+`make day` also starts a new year, in any language.

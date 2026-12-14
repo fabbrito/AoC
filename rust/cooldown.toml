@@ -1,6 +1,6 @@
-# templates/rust: copy to the repo root. cargo's cooldown until min-publish-age
+# cargo's cooldown until min-publish-age
 # lands in a stable cargo: a release is not taken before it is a day old. The
-# same day as base's minimum_release_age and make.mk's
+# same day as base's minimum_release_age and dprint.mk's
 # --minimum-dependency-age.
 [cooldown]
 # A version Cargo.toml demands and the cooldown refuses fails the bump: that

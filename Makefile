@@ -25,6 +25,13 @@ ifeq ($(filter $(L),$(LANGS)),)
 $(error unknown L=$(L): one of $(LANGS))
 endif
 
+# Checked as the Makefile is read: a bad DAY must not reach any recipe.
+ifneq ($(DAY),)
+ifneq ($(shell [[ '$(DAY)' =~ ^0?([1-9]|1[0-9]|2[0-5])$$ ]] && echo ok),ok)
+$(error DAY must be 1-25, got $(DAY))
+endif
+endif
+
 # printf reads 08 and 09 as bad octal, so strip a leading zero before padding.
 pad = $(shell printf '%02d' $(patsubst 0%,%,$(DAY)))
 

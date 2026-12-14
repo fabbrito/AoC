@@ -72,7 +72,7 @@ pub trait Day {
 }
 
 /// Read `inputs/<year>/dayNN.txt` at the repo root, shared by every language;
-/// the year is the crate's directory name. Use via the [`input!`] macro.
+/// the year is the crate's directory name. Use via the [`run!`] macro.
 ///
 /// # Panics
 /// If the file is missing or unreadable — a day cannot run without its input.
@@ -99,13 +99,5 @@ pub fn run<D: Day>(manifest_dir: &str) {
 macro_rules! run {
     ($day:ty) => {
         $crate::run::<$day>(env!("CARGO_MANIFEST_DIR"))
-    };
-}
-
-/// `let input = aoc::input!(1);` -> contents of `inputs/<year>/day01.txt` for the calling crate.
-#[macro_export]
-macro_rules! input {
-    ($day:expr) => {
-        $crate::read_input(env!("CARGO_MANIFEST_DIR"), $day)
     };
 }
