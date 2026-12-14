@@ -1,0 +1,22 @@
+# Python lane, this repo's own.
+#
+# ty runs on all of python/: a staged module can break an unstaged importer.
+# pyproject.toml and uv.lock are in its glob - a dep bump can break types.
+pre-commit:
+  jobs:
+    - name: ruff-format
+      glob: &py ["**/*.py"]
+      file_types: &file [not symlink]
+      root: &root python/
+      run: uv run --locked ruff format {staged_files}
+      stage_fixed: true
+    - name: ruff-check
+      glob: *py
+      file_types: *file
+      root: *root
+      run: uv run --locked ruff check {staged_files}
+    - name: ty
+      glob: ["**/*.py", "**/pyproject.toml", "**/uv.lock"]
+      file_types: *file
+      root: *root
+      run: uv run --locked ty check

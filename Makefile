@@ -6,13 +6,14 @@ include .config/make/base.mk
 include .config/make/shell.mk
 include .config/make/dprint.mk
 include .config/make/rust.mk
+include .config/make/python.mk
 
 # base.mk's upgrade stops at check; a bump here must pass the tests too.
 upgrade: test
 
 .DEFAULT_GOAL := help # base.mk defines `deps` first
 
-LANGS = rust
+LANGS = rust python
 
 # L, not LANG: that one is the locale's.
 L ?= rust
@@ -32,14 +33,14 @@ year_set = $(call given,YEAR)
 # Nothing passed is every language; L, YEAR or DAY is one, rust unless L.
 langs = $(if $(call given,L)$(year_set)$(DAY),$(L),$(LANGS))
 
-include rust/solve.mk
+include rust/solve.mk python/solve.mk
 
 .PHONY: help need-day day run test typecheck lint clean
 
 define HELP_AWK
 BEGIN {
 	FS = ":.*##"
-	printf "\nUsage: make \033[1m<target>\033[0m [L=rust] [YEAR=yyyy] [DAY=n]\n"
+	printf "\nUsage: make \033[1m<target>\033[0m [L=rust|python] [YEAR=yyyy] [DAY=n]\n"
 	printf "       scope: nothing = everything; YEAR, DAY narrow one language (rust unless L)\n"
 }
 /^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) }

@@ -4,7 +4,7 @@
   "toml": { "lineWidth": 100, "indentWidth": 4 },
   "yaml": { "printWidth": 100 },
   "includes": ["**/*.md", "**/*.json", "**/*.toml", "**/*.{yml,yaml}"],
-  "excludes": ["CLAUDE.md", ".git", "**/target"],
+  "excludes": ["CLAUDE.md", ".git", "**/target", "**/.venv"],
   "plugins": [
     "npm:@dprint/markdown@0.31.1",
     "npm:@dprint/json@0.28.3",

@@ -6,6 +6,8 @@ One directory per language; puzzle inputs shared.
 inputs/2026/day01.txt     # puzzle input (gitignored), one for all languages
 rust/                     # Cargo workspace, one crate per year
   2026/src/bin/day01.rs
+python/                   # uv project
+  2026/day01.py
 <lang>/aoc/               # harness: reads the input, prints both parts
 <lang>/templates/         # day scaffold
 <lang>/solve.mk           # run, test, lint behind the root Makefile
@@ -16,7 +18,7 @@ scripts/new-day.sh
 ## Setup
 
 System requirements: Rust (rustup, stable) and [mise](https://mise.jdx.dev/getting-started.html),
-which pins every other tool; `make` fails without it.
+which pins every other tool, uv included; `make` fails without it.
 
 ```sh
 make deps && make hooks   # once per clone; make deps again after a bump
@@ -28,7 +30,7 @@ make deps && make hooks   # once per clone; make deps again after a bump
 
 ```sh
 make day DAY=2            # scaffold the day and inputs/2026/day02.txt
-make run DAY=2
+make run L=python DAY=2
 make test                 # every language
 make test L=rust          # one language
 make test YEAR=2023       # one year, rust
@@ -41,4 +43,4 @@ make upgrade              # bump pins and deps, then fmt, check, test
 
 Paste the puzzle input into `inputs/<year>/dayNN.txt`.
 
-A new Rust year needs a crate in `rust/Cargo.toml`.
+A new Rust year needs a crate in `rust/Cargo.toml`; Python needs nothing.

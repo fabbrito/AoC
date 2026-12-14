@@ -1,0 +1,63 @@
+[project]
+name = "aoc"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "networkx>=3.7",
+    "pulp[cbc]>=4.3.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+# Installed, so a day run as a script finds the harness.
+[tool.uv.build-backend]
+module-name = "aoc"
+module-root = ""
+
+[tool.uv]
+# Supply-chain cooldown, the same day as mise's and cargo's.
+exclude-newer = "1 day"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+# Pedantic by default, as rust/ is with clippy.
+select = [
+    "E",
+    "W",
+    "F",
+    "I",
+    "N",
+    "UP",
+    "B",
+    "ANN",
+    "C4",
+    "FURB",
+    "PERF",
+    "PIE",
+    "PL",
+    "PTH",
+    "RET",
+    "RUF",
+    "SIM",
+]
+# A puzzle is made of magic numbers.
+ignore = ["PLR2004"]
+
+[tool.ty.rules]
+all = "error"
+
+[tool.pytest.ini_options]
+python_files = ["day*.py"]
+addopts = ["--import-mode=importlib"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+    "ty>=1.4.0",
+]
