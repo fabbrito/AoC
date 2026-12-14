@@ -1,0 +1,44 @@
+# Advent of Code
+
+One directory per language; puzzle inputs shared.
+
+```
+inputs/2026/day01.txt     # puzzle input (gitignored), one for all languages
+rust/                     # Cargo workspace, one crate per year
+  2026/src/bin/day01.rs
+<lang>/aoc/               # harness: reads the input, prints both parts
+<lang>/templates/         # day scaffold
+<lang>/solve.mk           # run, test, lint behind the root Makefile
+scripts/new-day.sh
+.config/                  # the gate: a lane per language in make/ and lefthook/
+```
+
+## Setup
+
+System requirements: Rust (rustup, stable) and [mise](https://mise.jdx.dev/getting-started.html),
+which pins every other tool; `make` fails without it.
+
+```sh
+make deps && make hooks   # once per clone; make deps again after a bump
+```
+
+## Usage
+
+`L` (language, rust by default), `YEAR` (2026 by default), `DAY`.
+
+```sh
+make day DAY=2            # scaffold the day and inputs/2026/day02.txt
+make run DAY=2
+make test                 # every language
+make test L=rust          # one language
+make test YEAR=2023       # one year, rust
+make lint                 # the commit gate lanes, then each language's lints
+make pedantic             # rust: advisory lints
+make check                # the gate over the whole tree
+make fmt                  # the lanes' fixers - writes
+make upgrade              # bump pins and deps, then fmt, check, test
+```
+
+Paste the puzzle input into `inputs/<year>/dayNN.txt`.
+
+A new Rust year needs a crate in `rust/Cargo.toml`.

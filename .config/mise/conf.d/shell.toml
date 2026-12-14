@@ -1,0 +1,4 @@
+# templates/shell: copy to .config/mise/conf.d/shell.toml.
+[tools]
+shfmt = "3.15.0"
+shellcheck = "0.12.0"

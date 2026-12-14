@@ -1,0 +1,14 @@
+{
+  "markdown": { "lineWidth": 100, "textWrap": "always" },
+  "json": { "lineWidth": 100 },
+  "toml": { "lineWidth": 100, "indentWidth": 4 },
+  "yaml": { "printWidth": 100 },
+  "includes": ["**/*.md", "**/*.json", "**/*.toml", "**/*.{yml,yaml}"],
+  "excludes": ["CLAUDE.md", ".git", "**/target"],
+  "plugins": [
+    "npm:@dprint/markdown@0.31.1",
+    "npm:@dprint/json@0.28.3",
+    "npm:@dprint/toml@0.11.3",
+    "npm:dprint-plugin-yaml@0.6.0"
+  ]
+}
