@@ -1,55 +1,64 @@
-# Advent of Code
+# Advent of Code, solved by hand
 
-One directory per language; puzzle inputs shared. Year directories are `y<year>`; `YEAR=` takes the
-bare number.
+**The AI is here to teach, not to solve.**
 
-```
-inputs/y2026/day01.txt    # puzzle input (gitignored), one for all languages
-rust/                     # Cargo workspace, one crate per year
-  y2026/src/bin/day01.rs
-python/                   # uv project
-  y2026/day01.py          # + test_day01.py; a package, so tests can import it
-go/                       # one module
-  y2026/day01/main.go     # + main_test.go
-<lang>/aoc/               # harness: input, both parts, shared helpers
-<lang>/templates/         # a new day's files
-<lang>/solve.mk           # run, test, lint behind the root Makefile
-scripts/new-day.sh
-.agents/skills/           # tutor, idiom-pass
-.config/                  # the gate: a lane per language in make/ and lefthook/
-```
+An agent can clear an [Advent of Code](https://adventofcode.com) puzzle in seconds, and I would
+learn nothing. So this repo splits the work: I write every solution, and the agent does everything
+that keeps me from writing it, then tutors me when I'm stuck.
 
-How agents work here: `AGENTS.md`. Terms: `CONTEXT.md`.
+**Mine:** the parse, the algorithm, the insight. **The agent's:** build files, harness, scaffolding,
+git, lints, lookups.
 
-## Setup
+## The skills
 
-System requirements: Rust (rustup, stable), Go (`mise use -g go`) and
-[mise](https://mise.jdx.dev/getting-started.html), which pins every other tool, uv included; `make`
-fails without it.
+The interesting part isn't the solutions. It's how the agent is told to behave.
 
-```sh
-make deps && make hooks   # once per clone; make deps again after a bump
-```
+- [`tutor`](.agents/skills/tutor/SKILL.md): a study partner that helps me reach the answer without
+  handing it over
+- [`idiom-pass`](.agents/skills/idiom-pass/SKILL.md): turns each solved day into a lesson in writing
+  the language well
 
-## Usage
+## Three languages, one workflow
 
-`L` (language, rust by default), `YEAR` (2026 by default), `DAY`.
+| Language | So far          | Held to                 |
+| -------- | --------------- | ----------------------- |
+| Rust     | 2023, days 1–18 | clippy pedantic, denied |
+| Python   | 2025, days 1–12 | ruff, ty                |
+| Go       | 2024, days 1–19 | go vet, golangci-lint   |
+
+Every day has the same shape in all three: two parts, the puzzle's examples as tests, one input file
+shared by any language that wants a go at it. A commit gate keeps the tree formatted and compiling.
+
+Older years came from earlier repos of mine; the agent ported them to the shared harness.
+
+## A day here
 
 ```sh
-make day DAY=2            # scaffold the day and inputs/y2026/day02.txt
-make run L=python DAY=2
-make test                 # every language
-make test L=rust          # one language
-make test YEAR=2023       # one year, rust
-make lint                 # the commit gate lanes, then each language's lints
-make typecheck            # types only
-make pedantic             # rust: advisory lints
-make clean L=rust         # one language's build output and caches
-make check                # the gate over the whole tree
-make fmt                  # the lanes' fixers - writes
-make upgrade              # bump pins and deps, then fmt, check, test
+make day L=go DAY=3       # new files, and an empty inputs/y2026/day03.txt
+                          # paste the input, then talk it through with the tutor
+make test L=go DAY=3      # examples green?
+                          # /idiom-pass
+make run L=go DAY=3       # the answers
 ```
 
-Paste the puzzle input into `inputs/y<year>/dayNN.txt`.
+`L` is `rust` (default), `python` or `go`. `YEAR` defaults to 2026. `make help` lists the rest.
 
-`make day` also starts a new year, in any language.
+## Make it yours
+
+You need Rust (rustup, stable), Go and [mise](https://mise.jdx.dev/getting-started.html), which
+installs the other tools.
+
+```sh
+make deps && make hooks
+```
+
+The skills are plain Markdown, set up for [Claude Code](https://claude.com/claude-code): open the
+repo, bring a puzzle, and the tutor takes it from there. [`AGENTS.md`](AGENTS.md) sets the rules of
+the house, [`CONTEXT.md`](CONTEXT.md) the vocabulary.
+
+Puzzle inputs stay out of git, as Advent of Code [asks](https://adventofcode.com/about). Bring your
+own.
+
+## License
+
+[MIT](LICENSE). The puzzles and their examples belong to Advent of Code.
