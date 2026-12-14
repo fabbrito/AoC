@@ -1,4 +1,4 @@
-// Package aoc is the harness every Go day shares: input, parsing, grids.
+// Package aoc is the harness every Go day shares: input, parsing, grids, queue.
 package aoc
 
 import (

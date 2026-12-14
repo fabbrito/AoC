@@ -1,6 +1,6 @@
 ---
 name: idiom-pass
-description: Make a finished AoC solution (Rust, Python or Go) more idiomatic and teach one construct of its language. Use in the refine beat — after a day's tests pass and after the correctness review, before committing.
+description: Make a finished AoC solution (Rust, Python or Go) more idiomatic and teach one construct of its language. Use in tutor's refine beat — after a day's tests pass and after the correctness review, before committing.
 ---
 
 The day is solved and tested. Make it more idiomatic — and teach me a construct I'm not reaching
@@ -17,8 +17,8 @@ neither **new** nor **reach** here, though it is fair game as a comparison.
 
 Python's and Go's run from their directory, the Python one through `uv run --locked`.
 
-Correctness was the step before this one, so this pass is idiom. The ladder is off here: the puzzle
-is landed, so hand the construct over directly, before/after and all.
+Correctness was the step before this one, so this pass is idiom. `tutor`'s ladder is off here: the
+puzzle is landed, so hand the construct over directly, before/after and all.
 
 ## Look first
 
@@ -36,7 +36,7 @@ Three cheap lookups:
   findings drown the one that matters. Advisory and noisy by design; plenty of what it flags is fine
   in a puzzle. It's the one input that reads _this_ code rather than my habits, so mine it for
   candidates and put every one through the bar below. Never a checklist. A rule that keeps earning
-  its keep graduates into the language's config (`[workspace.lints.clippy]`, `[tool.ruff.lint]`, a
+  its keep graduates into the language's config (`[workspace.lints.clippy]`, `[tool.ruff.lint]`,
   `go/.golangci.yml`), where `make lint` fails on it.
 
 Bounded work: targeted greps, a few recent files, one lint run. Never read every solution in the

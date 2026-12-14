@@ -35,6 +35,8 @@ typecheck-rust:
 lint-rust:
 	$(CARGO) clippy $(rust_lint_scope) -- -D warnings
 
+##@ Rust
+
 # Advisory only - it flags plenty that is fine in a puzzle. Mine it for
 # candidates after a day lands; promote a rule by moving it into Cargo.toml.
 pedantic: ## rust: the lints make lint does not deny - advisory
