@@ -3,7 +3,9 @@ package main
 
 import (
 	"aoc/aoc"
-	"math"
+	"cmp"
+	"maps"
+	"slices"
 )
 
 func count(ids []int) map[int]int {
@@ -14,60 +16,28 @@ func count(ids []int) map[int]int {
 	return seen
 }
 
-type part struct {
-	id    int
-	count int
+func ranked(input string) []int { // IDs, rarest first
+	counts := count(aoc.Ints(input))
+	return slices.SortedFunc(maps.Keys(counts), func(a, b int) int {
+		return cmp.Compare(counts[a], counts[b])
+	})
 }
 
-func topProduct(counts map[int]int) int {
-	var top [3]part
-	for id, count := range counts {
-		low := 0
-		for i := range top {
-			if top[i].count < top[low].count {
-				low = i
-			}
-		}
-		if count > top[low].count {
-			top[low] = part{id, count}
-		}
-	}
+func product(ids []int) int {
 	total := 1
-	for i := range top {
-		total *= top[i].id
-	}
-	return total
-}
-
-func bottomProduct(counts map[int]int) int {
-	var bottom [3]part
-	for i := range bottom {
-		bottom[i].count = math.MaxInt
-	}
-	for id, count := range counts {
-		top := 0
-		for i := range bottom {
-			if bottom[i].count > bottom[top].count {
-				top = i
-			}
-		}
-		if count < bottom[top].count {
-			bottom[top] = part{id, count}
-		}
-	}
-	total := 1
-	for i := range bottom {
-		total *= bottom[i].id
+	for _, id := range ids {
+		total *= id
 	}
 	return total
 }
 
 func part1(input string) int {
-	return topProduct(count(aoc.Ints(input)))
+	ids := ranked(input)
+	return product(ids[len(ids)-3:])
 }
 
 func part2(input string) int {
-	return bottomProduct(count(aoc.Ints(input)))
+	return product(ranked(input)[:3])
 }
 
 func main() {
