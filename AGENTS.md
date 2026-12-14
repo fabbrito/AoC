@@ -19,11 +19,11 @@ Lanes are lefthook's: `lefthook.yml` extends repokit's templates in `.config/lef
 This repo's own jobs go there too — never a template's job name, the extended one wins. Message
 policy is `.config/commitlint.config.mjs`.
 
-Tools are pinned in mise (`.config/mise/conf.d/`), Go included; Python and its tools are uv's
-(`python/uv.lock`); Rust is rustup's, on stable. Hooks and `make` put mise's tools on `PATH` and
-fail without it — never a system copy. The hooks grade what is staged, `make check` / `make fmt` the
-whole tree, and a missing tool fails rather than skips. Tests and the slower lints (clippy,
-golangci-lint) are not lanes: `make test`, `make lint`, by hand.
+Tools are pinned in mise (`.config/mise/conf.d/`); Python and its tools are uv's (`python/uv.lock`).
+System requirements: Rust (rustup, stable) and Go (global mise). Hooks and `make` put mise's tools
+on `PATH` and fail without it — never a system copy. The hooks grade what is staged, `make check` /
+`make fmt` the whole tree, and a missing tool fails rather than skips. Tests and the slower lints
+(clippy, golangci-lint) are not lanes: `make test`, `make lint`, by hand.
 
 `make day|run|test L=rust|python|go YEAR= DAY=`; `L` defaults to rust.
 

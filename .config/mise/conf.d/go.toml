@@ -1,0 +1,4 @@
+# Go lane: make lint's linter. Go itself is a system requirement, from the
+# global mise config (`mise use -g go`), like rustup's Rust.
+[tools]
+golangci-lint = "2.16.0"

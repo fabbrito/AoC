@@ -1,0 +1,15 @@
+# Go lane, this repo's own. go vet runs on the whole module: a staged package
+# can break an unstaged importer.
+pre-commit:
+  jobs:
+    - name: gofmt
+      glob: ["**/*.go"]
+      file_types: &file [not symlink]
+      root: &root go/
+      run: gofmt -w {staged_files}
+      stage_fixed: true
+    - name: go-vet
+      glob: ["**/*.go", "**/go.mod", "**/go.sum"]
+      file_types: *file
+      root: *root
+      run: go vet ./...

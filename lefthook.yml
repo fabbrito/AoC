@@ -10,3 +10,4 @@ extends:
   - .config/lefthook/dprint.yml
   - .config/lefthook/rust.yml
   - .config/lefthook/python.yml
+  - .config/lefthook/go.yml

@@ -3,7 +3,7 @@
 # Scaffold a day's solution from <lang>/templates, and its shared input file
 # inputs/<year>/dayNN.txt. Existing files are left alone.
 #
-# usage: scripts/new-day.sh <rust|python> <year> <day>
+# usage: scripts/new-day.sh <rust|python|go> <year> <day>
 
 root=${BASH_SOURCE[0]%/*}/..
 
@@ -12,7 +12,7 @@ year=$2
 day=$3
 
 if [[ -z $lang || -z $year || -z $day ]]; then
-	echo "usage: ${0##*/} <rust|python> <year> <day>" >&2
+	echo "usage: ${0##*/} <rust|python|go> <year> <day>" >&2
 	exit 1
 fi
 
@@ -54,6 +54,11 @@ case $lang in
 		mkdir -p "$pkg" && : >>"$pkg/__init__.py" || exit 1
 		scaffold "$templates/day.py.tmpl" "$pkg/day$padded.py"
 		scaffold "$templates/test_day.py.tmpl" "$pkg/test_day$padded.py"
+		;;
+	go)
+		dir=$root/go/$year/day$padded
+		scaffold "$templates/main.go.tmpl" "$dir/main.go"
+		scaffold "$templates/main_test.go.tmpl" "$dir/main_test.go"
 		;;
 	*)
 		echo "unknown language: $lang" >&2

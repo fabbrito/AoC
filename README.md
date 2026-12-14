@@ -8,6 +8,8 @@ rust/                     # Cargo workspace, one crate per year
   2026/src/bin/day01.rs
 python/                   # uv project
   y2026/day01.py          # + test_day01.py; a package, so tests can import it
+go/                       # one module
+  2026/day01/main.go      # + main_test.go
 <lang>/aoc/               # harness: reads the input, prints both parts
 <lang>/templates/         # day scaffold
 <lang>/solve.mk           # run, test, lint behind the root Makefile
@@ -17,8 +19,9 @@ scripts/new-day.sh
 
 ## Setup
 
-System requirements: Rust (rustup, stable) and [mise](https://mise.jdx.dev/getting-started.html),
-which pins every other tool, uv included; `make` fails without it.
+System requirements: Rust (rustup, stable), Go (`mise use -g go`) and
+[mise](https://mise.jdx.dev/getting-started.html), which pins every other tool, uv included; `make`
+fails without it.
 
 ```sh
 make deps && make hooks   # once per clone; make deps again after a bump
@@ -43,4 +46,4 @@ make upgrade              # bump pins and deps, then fmt, check, test
 
 Paste the puzzle input into `inputs/<year>/dayNN.txt`.
 
-A new Rust year needs a crate in `rust/Cargo.toml`; Python needs nothing.
+A new Rust year needs a crate in `rust/Cargo.toml`; Python and Go need nothing.
