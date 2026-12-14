@@ -9,11 +9,11 @@ for.
 The language is the day's top directory. One pass, one language: what I know in another counts as
 neither **new** nor **reach** here, though it is fair game as a comparison.
 
-| Language | Days                      | Harness       | Lint candidates                                          |
-| -------- | ------------------------- | ------------- | -------------------------------------------------------- |
-| Rust     | `rust/*/src/bin/dayNN.rs` | `rust/aoc/`   | `make pedantic YEAR=YYYY DAY=N`                          |
-| Python   | `python/y*/dayNN.py`      | `python/aoc/` | `ruff check --select ALL` on the day                     |
-| Go       | `go/*/dayNN/main.go`      | `go/aoc/`     | `golangci-lint run -E cyclop,gocognit,nestif,perfsprint` |
+| Language | Days                       | Harness       | Lint candidates                                          |
+| -------- | -------------------------- | ------------- | -------------------------------------------------------- |
+| Rust     | `rust/y*/src/bin/dayNN.rs` | `rust/aoc/`   | `make pedantic YEAR=YYYY DAY=N`                          |
+| Python   | `python/y*/dayNN.py`       | `python/aoc/` | `ruff check --select ALL` on the day                     |
+| Go       | `go/y*/dayNN/main.go`      | `go/aoc/`     | `golangci-lint run -E cyclop,gocognit,nestif,perfsprint` |
 
 Python's and Go's run from their directory, the Python one through `uv run --locked`.
 

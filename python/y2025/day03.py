@@ -26,16 +26,16 @@ def max_voltage(bank: list[int], n_digits: int) -> int:
     return int("".join(map(str, digits))) if len(digits) == n_digits else -1
 
 
-def total_voltage(puzzle: str, n_digits: int) -> int:
-    return sum(max_voltage([int(d) for d in line], n_digits) for line in puzzle.splitlines())
+def total_voltage(puzzle_input: str, n_digits: int) -> int:
+    return sum(max_voltage([int(d) for d in line], n_digits) for line in puzzle_input.splitlines())
 
 
-def part1(puzzle: str) -> int:
-    return total_voltage(puzzle, 2)
+def part1(puzzle_input: str) -> int:
+    return total_voltage(puzzle_input, 2)
 
 
-def part2(puzzle: str) -> int:
-    return total_voltage(puzzle, 12)
+def part2(puzzle_input: str) -> int:
+    return total_voltage(puzzle_input, 12)
 
 
 if __name__ == "__main__":

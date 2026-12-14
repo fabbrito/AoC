@@ -31,19 +31,19 @@ class Safe:
             self.zeros_at_end += 1
 
 
-def turn(puzzle: str) -> Safe:
+def turn(puzzle_input: str) -> Safe:
     safe = Safe()
-    for action in puzzle.splitlines():
+    for action in puzzle_input.splitlines():
         safe.rotate(action)
     return safe
 
 
-def part1(puzzle: str) -> int:
-    return turn(puzzle).zeros_at_end
+def part1(puzzle_input: str) -> int:
+    return turn(puzzle_input).zeros_at_end
 
 
-def part2(puzzle: str) -> int:
-    safe = turn(puzzle)
+def part2(puzzle_input: str) -> int:
+    safe = turn(puzzle_input)
     return safe.zeros_at_end + safe.zeros_during
 
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Scaffold a day's solution from <lang>/templates, and its shared input file
-# inputs/<year>/dayNN.txt. Existing files are left alone.
+# inputs/y<year>/dayNN.txt. Existing files are left alone.
 #
 # usage: scripts/new-day.sh <rust|python|go> <year> <day>
 
@@ -46,25 +46,25 @@ scaffold() {
 
 templates=$root/$lang/templates
 
-# A Rust year is a crate and a workspace member; the list ends with "aoc".
+# A Rust year is a crate and a workspace member; dprint sorts the list later.
 new_crate() {
 	local workspace manifest
 	workspace=$(<"$root/rust/Cargo.toml") || exit 1
-	if [[ $workspace != *'"aoc"]'* ]]; then
+	if [[ $workspace != *'members = ['* ]]; then
 		echo "cannot add $year to rust/Cargo.toml's members" >&2
 		exit 1
 	fi
 	manifest=$(<"$templates/Cargo.toml.tmpl") || exit 1
-	mkdir -p "$root/rust/$year/src/bin" || exit 1
-	echo "${manifest//YEARNUM/$year}" >"$root/rust/$year/Cargo.toml" || exit 1
-	echo "${workspace/'"aoc"]'/"\"$year\", \"aoc\"]"}" >"$root/rust/Cargo.toml" || exit 1
+	mkdir -p "$root/rust/y$year/src/bin" || exit 1
+	echo "${manifest//YEARNUM/$year}" >"$root/rust/y$year/Cargo.toml" || exit 1
+	echo "${workspace/'members = ['/"members = [\"y$year\", "}" >"$root/rust/Cargo.toml" || exit 1
 	echo "created: crate aoc$year"
 }
 
 case $lang in
 	rust)
-		[[ -d $root/rust/$year ]] || new_crate
-		scaffold "$templates/day.rs" "$root/rust/$year/src/bin/day$padded.rs"
+		[[ -d $root/rust/y$year ]] || new_crate
+		scaffold "$templates/day.rs" "$root/rust/y$year/src/bin/day$padded.rs"
 		;;
 	python)
 		pkg=$root/python/y$year
@@ -73,7 +73,7 @@ case $lang in
 		scaffold "$templates/test_day.py.tmpl" "$pkg/test_day$padded.py"
 		;;
 	go)
-		dir=$root/go/$year/day$padded
+		dir=$root/go/y$year/day$padded
 		scaffold "$templates/main.go.tmpl" "$dir/main.go"
 		scaffold "$templates/main_test.go.tmpl" "$dir/main_test.go"
 		;;
@@ -83,7 +83,7 @@ case $lang in
 		;;
 esac
 
-input=$root/inputs/$year/day$padded.txt
+input=$root/inputs/y$year/day$padded.txt
 
 if [[ ! -e $input ]]; then
 	mkdir -p "${input%/*}" || exit 1

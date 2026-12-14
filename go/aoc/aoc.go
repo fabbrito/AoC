@@ -11,7 +11,7 @@ import (
 	"strings"
 )
 
-// Run reads the calling day's input, inputs/<year>/dayNN.txt at the repo root,
+// Run reads the calling day's input, inputs/y<year>/dayNN.txt at the repo root,
 // and prints both parts. Year and day are the caller's directory names.
 func Run[A, B any](part1 func(string) A, part2 func(string) B) {
 	_, file, _, ok := runtime.Caller(1)

@@ -9,16 +9,16 @@ import aoc
 OPERATORS: dict[str, Callable[[int, int], int]] = {"+": add, "-": sub, "*": mul, "/": floordiv}
 
 
-def part1(puzzle: str) -> int:
-    *rows, operators = [line.split() for line in puzzle.splitlines()]
+def part1(puzzle_input: str) -> int:
+    *rows, operators = [line.split() for line in puzzle_input.splitlines()]
     return sum(
         reduce(OPERATORS[operator], (int(value) for value in column))
         for *column, operator in zip(*rows, operators, strict=True)
     )
 
 
-def part2(puzzle: str) -> int:
-    rows = puzzle.splitlines()
+def part2(puzzle_input: str) -> int:
+    rows = puzzle_input.splitlines()
     total = 0
     values: list[int] = []
     # Right to left, each column is one number, digits read downwards.

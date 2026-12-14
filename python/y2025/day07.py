@@ -5,16 +5,16 @@ import aoc
 type Cell = tuple[int, int]
 
 
-def parse(puzzle: str) -> tuple[list[str], Cell]:
-    grid = puzzle.splitlines()
+def parse(puzzle_input: str) -> tuple[list[str], Cell]:
+    grid = puzzle_input.splitlines()
     for r, row in enumerate(grid):
         if "S" in row:
             return grid, (r, row.index("S"))
     raise ValueError("Start position 'S' not found in grid.")
 
 
-def part1(puzzle: str) -> int:
-    grid, start = parse(puzzle)
+def part1(puzzle_input: str) -> int:
+    grid, start = parse(puzzle_input)
     height, width = len(grid), len(grid[0])
     visited: set[Cell] = set()
 
@@ -32,8 +32,8 @@ def part1(puzzle: str) -> int:
     return splits(*start)
 
 
-def part2(puzzle: str) -> int:
-    grid, (start_r, start_c) = parse(puzzle)
+def part2(puzzle_input: str) -> int:
+    grid, (start_r, start_c) = parse(puzzle_input)
     width = len(grid[0])
     # Paths from each cell to the bottom, filled upwards.
     paths = [[0] * width for _ in grid]

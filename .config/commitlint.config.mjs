@@ -8,7 +8,7 @@ import { existsSync, readdirSync } from "node:fs";
 
 // Basenames of the directories under root, relative to the repo root: a
 // scope per package. A missing root is no scopes, not an error. With a pattern,
-// only the names it matches: dirs("rust", /^\d{4}$/) for the year dirs.
+// only the names it matches: dirs("rust", /^y\d{4}$/) for the year dirs.
 export const dirs = (root, pattern) => {
   try {
     return readdirSync(root, { withFileTypes: true })
@@ -24,8 +24,8 @@ const types = ["feat", "fix", "refactor", "chore", "style", "docs", "test", "bui
 // `aoc` is a language's harness, `templates` and `scripts` the scaffolding,
 // `hooks` the gate itself.
 const langs = ["rust", "python", "go"];
-// python/ spells a year y2025.
-const years = new Set(langs.flatMap((l) => dirs(l, /^y?\d{4}$/)).map((d) => d.replace("y", "")));
+// A year's directory is y<year>; the scope is the bare year.
+const years = new Set(langs.flatMap((l) => dirs(l, /^y\d{4}$/)).map((d) => d.slice(1)));
 const scopes = ["repo", "aoc", "templates", "scripts", "hooks", ...langs, ...years];
 
 const scissors = "# ------------------------ >8 ------------------------";

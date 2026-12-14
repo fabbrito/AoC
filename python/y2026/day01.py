@@ -1,11 +1,11 @@
 import aoc
 
 
-def part1(puzzle: str) -> int:
+def part1(puzzle_input: str) -> int:
     return 0
 
 
-def part2(puzzle: str) -> int:
+def part2(puzzle_input: str) -> int:
     return 0
 
 

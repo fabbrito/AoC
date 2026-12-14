@@ -16,20 +16,20 @@ def merge(ranges: list[Range]) -> list[Range]:
     return merged
 
 
-def parse(puzzle: str) -> tuple[list[Range], list[int]]:
-    top, _, bottom = puzzle.partition("\n\n")
+def parse(puzzle_input: str) -> tuple[list[Range], list[int]]:
+    top, _, bottom = puzzle_input.partition("\n\n")
     pairs = (line.split("-") for line in top.splitlines())
     fresh = merge([(int(start), int(end)) for start, end in pairs])
     return fresh, [int(line) for line in bottom.splitlines()]
 
 
-def part1(puzzle: str) -> int:
-    fresh, inventory = parse(puzzle)
+def part1(puzzle_input: str) -> int:
+    fresh, inventory = parse(puzzle_input)
     return sum(any(start <= item <= end for start, end in fresh) for item in inventory)
 
 
-def part2(puzzle: str) -> int:
-    fresh, _ = parse(puzzle)
+def part2(puzzle_input: str) -> int:
+    fresh, _ = parse(puzzle_input)
     return sum(end - start + 1 for start, end in fresh)
 
 

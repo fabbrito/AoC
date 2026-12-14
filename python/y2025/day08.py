@@ -9,8 +9,8 @@ import aoc
 type Point = tuple[int, int, int]
 
 
-def parse(puzzle: str) -> list[Point]:
-    triples = (line.split(",") for line in puzzle.splitlines())
+def parse(puzzle_input: str) -> list[Point]:
+    triples = (line.split(",") for line in puzzle_input.splitlines())
     return [(int(x), int(y), int(z)) for x, y, z in triples]
 
 
@@ -30,16 +30,16 @@ def circuits(size: int) -> nx.Graph:
     return graph
 
 
-def part1(puzzle: str, connections: int = 1000) -> int:
-    points = parse(puzzle)
+def part1(puzzle_input: str, connections: int = 1000) -> int:
+    points = parse(puzzle_input)
     graph = circuits(len(points))
     graph.add_edges_from(closest_pairs(points)[:connections])
     sizes = sorted((len(c) for c in nx.connected_components(graph)), reverse=True)
     return sizes[0] * sizes[1] * sizes[2]
 
 
-def part2(puzzle: str) -> int:
-    points = parse(puzzle)
+def part2(puzzle_input: str) -> int:
+    points = parse(puzzle_input)
     graph = circuits(len(points))
     for i, j in closest_pairs(points):
         graph.add_edge(i, j)

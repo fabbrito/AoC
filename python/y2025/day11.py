@@ -5,9 +5,9 @@ from functools import cache
 import aoc
 
 
-def count_paths(puzzle: str, start: str, required: frozenset[str] = frozenset()) -> int:
+def count_paths(puzzle_input: str, start: str, required: frozenset[str] = frozenset()) -> int:
     """Paths from `start` to `out` that visit every device in `required`."""
-    lines = (line.split(": ") for line in puzzle.splitlines())
+    lines = (line.split(": ") for line in puzzle_input.splitlines())
     outputs = {tag: targets.split(" ") for tag, targets in lines}
 
     @cache
@@ -19,12 +19,12 @@ def count_paths(puzzle: str, start: str, required: frozenset[str] = frozenset())
     return walk(start, required)
 
 
-def part1(puzzle: str) -> int:
-    return count_paths(puzzle, "you")
+def part1(puzzle_input: str) -> int:
+    return count_paths(puzzle_input, "you")
 
 
-def part2(puzzle: str) -> int:
-    return count_paths(puzzle, "svr", frozenset({"dac", "fft"}))
+def part2(puzzle_input: str) -> int:
+    return count_paths(puzzle_input, "svr", frozenset({"dac", "fft"}))
 
 
 if __name__ == "__main__":

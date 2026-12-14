@@ -22,8 +22,8 @@ def normalize(cells: set[Cell]) -> Shape:
     return frozenset((r - top, c - left) for r, c in cells)
 
 
-def parse(puzzle: str) -> tuple[list[Shape], list[Region]]:
-    *blocks, queries = puzzle.strip().split("\n\n")
+def parse(puzzle_input: str) -> tuple[list[Shape], list[Region]]:
+    *blocks, queries = puzzle_input.strip().split("\n\n")
     shapes = [
         normalize(
             {
@@ -106,8 +106,8 @@ def packs(region: Region, shapes: list[Shape]) -> bool:
     return place(0)
 
 
-def part1(puzzle: str) -> int:
-    shapes, regions = parse(puzzle)
+def part1(puzzle_input: str) -> int:
+    shapes, regions = parse(puzzle_input)
     total = 0
     for region in regions:
         fits = fits_by_area(region, shapes)
@@ -115,7 +115,7 @@ def part1(puzzle: str) -> int:
     return total
 
 
-def part2(puzzle: str) -> str:
+def part2(puzzle_input: str) -> str:
     return "the last day has no part 2"
 
 

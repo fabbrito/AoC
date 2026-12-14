@@ -59,9 +59,9 @@ where
     })
 }
 
-/// One puzzle day. Implement on a unit struct in `rust/<year>/src/bin/dayNN.rs`.
+/// One puzzle day. Implement on a unit struct in `rust/y<year>/src/bin/dayNN.rs`.
 pub trait Day {
-    /// Which day this is — used to locate `inputs/<year>/dayNN.txt`.
+    /// Which day this is — used to locate `inputs/y<year>/dayNN.txt`.
     const DAY: u32;
 
     /// What both parts answer with, e.g. `usize` or `String`.
@@ -71,7 +71,7 @@ pub trait Day {
     fn part2(input: &str) -> Self::Output;
 }
 
-/// Read `inputs/<year>/dayNN.txt` at the repo root, shared by every language;
+/// Read `inputs/y<year>/dayNN.txt` at the repo root, shared by every language;
 /// the year is the crate's directory name. Use via the [`run!`] macro.
 ///
 /// # Panics
@@ -94,7 +94,7 @@ pub fn run<D: Day>(manifest_dir: &str) {
     println!("part2: {}", D::part2(&input));
 }
 
-/// `aoc::run!(Day01);` -> read `inputs/<year>/day01.txt`, print both parts.
+/// `aoc::run!(Day01);` -> read `inputs/y<year>/day01.txt`, print both parts.
 #[macro_export]
 macro_rules! run {
     ($day:ty) => {

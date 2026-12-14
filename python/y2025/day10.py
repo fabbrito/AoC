@@ -59,12 +59,12 @@ class Machine:
         return sum(round(p.value() or 0) for p in presses)
 
 
-def part1(puzzle: str) -> int:
-    return sum(Machine.parse(line).light_presses() for line in puzzle.splitlines())
+def part1(puzzle_input: str) -> int:
+    return sum(Machine.parse(line).light_presses() for line in puzzle_input.splitlines())
 
 
-def part2(puzzle: str) -> int:
-    return sum(Machine.parse(line).voltage_presses() for line in puzzle.splitlines())
+def part2(puzzle_input: str) -> int:
+    return sum(Machine.parse(line).voltage_presses() for line in puzzle_input.splitlines())
 
 
 if __name__ == "__main__":

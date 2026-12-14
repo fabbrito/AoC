@@ -3,12 +3,12 @@
 GO = cd go &&
 
 # scope: nothing = the module, YEAR = one year, YEAR + DAY = one day.
-go_scope = $(if $(DAY),./$(YEAR)/day$(pad),$(if $(year_set),./$(YEAR)/...,./...))
+go_scope = $(if $(DAY),./y$(YEAR)/day$(pad),$(if $(year_set),./y$(YEAR)/...,./...))
 
 .PHONY: run-go test-go typecheck-go lint-go clean-go
 
 run-go:
-	$(GO) go run ./$(YEAR)/day$(pad)
+	$(GO) go run ./y$(YEAR)/day$(pad)
 
 test-go:
 	$(GO) go test $(go_scope)

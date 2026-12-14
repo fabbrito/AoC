@@ -5,14 +5,14 @@ import math
 import aoc
 
 
-def ranges(puzzle: str) -> list[tuple[int, int]]:
-    pairs = (token.split("-") for token in puzzle.strip().split(","))
+def ranges(puzzle_input: str) -> list[tuple[int, int]]:
+    pairs = (token.split("-") for token in puzzle_input.strip().split(","))
     return [(int(start), int(end)) for start, end in pairs]
 
 
-def part1(puzzle: str) -> int:
+def part1(puzzle_input: str) -> int:
     total = 0
-    for start, end in ranges(puzzle):
+    for start, end in ranges(puzzle_input):
         # A block of h digits twice over is block * (10^h + 1).
         for h in range(1, len(str(end)) // 2 + 1):
             factor = int(10**h) + 1
@@ -22,9 +22,9 @@ def part1(puzzle: str) -> int:
     return total
 
 
-def part2(puzzle: str) -> int:
+def part2(puzzle_input: str) -> int:
     total = 0
-    for start, end in ranges(puzzle):
+    for start, end in ranges(puzzle_input):
         digits = len(str(end))
         found: set[int] = set()
         for length in range(1, digits + 1):

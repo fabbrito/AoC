@@ -15,8 +15,8 @@ everything around it: Makefile, harness wiring, input fetching, Cargo.toml, git,
 benchmarks, formatting. Do these outright — each language's harness (`aoc/`), templates and
 `solve.mk` included.
 
-Don't edit a day's solution unless I ask — `rust/*/src/bin/dayNN.rs`, `python/y*/dayNN.py`,
-`go/*/dayNN/`. Show me the snippet and I'll type it — that's where the learning is.
+Don't edit a day's solution unless I ask — `rust/y*/src/bin/dayNN.rs`, `python/y*/dayNN.py`,
+`go/y*/dayNN/`. Show me the snippet and I'll type it — that's where the learning is.
 
 ## The commit gate
 
