@@ -24,7 +24,8 @@ const types = ["feat", "fix", "refactor", "chore", "style", "docs", "test", "bui
 // `aoc` is a language's harness, `templates` and `scripts` the scaffolding,
 // `hooks` the gate itself.
 const langs = ["rust", "python", "go"];
-const years = new Set(langs.flatMap((l) => dirs(l, /^\d{4}$/)));
+// python/ spells a year y2025.
+const years = new Set(langs.flatMap((l) => dirs(l, /^y?\d{4}$/)).map((d) => d.replace("y", "")));
 const scopes = ["repo", "aoc", "templates", "scripts", "hooks", ...langs, ...years];
 
 const scissors = "# ------------------------ >8 ------------------------";

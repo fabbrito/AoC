@@ -4,13 +4,6 @@ from bisect import bisect_right
 
 import aoc
 
-EXAMPLE = """\
-987654321111111
-811111111111119
-234234234234278
-818181911112111
-"""
-
 
 def max_voltage(bank: list[int], n_digits: int) -> int:
     """The largest n-digit number from digits of `bank` taken left to right; -1 if none."""
@@ -43,14 +36,6 @@ def part1(puzzle: str) -> int:
 
 def part2(puzzle: str) -> int:
     return total_voltage(puzzle, 12)
-
-
-def test_p1() -> None:
-    assert part1(EXAMPLE) == 357
-
-
-def test_p2() -> None:
-    assert part2(EXAMPLE) == 3121910778619
 
 
 if __name__ == "__main__":

@@ -7,9 +7,9 @@ type Part = Callable[[str], int | str]
 
 
 def input_path(day_file: str) -> Path:
-    """`inputs/<year>/dayNN.txt` at the repo root, for `python/<year>/dayNN.py`."""
+    """`inputs/<year>/dayNN.txt` at the repo root, for `python/y<year>/dayNN.py`."""
     path = Path(day_file).resolve()
-    return path.parents[2] / "inputs" / path.parent.name / f"{path.stem}.txt"
+    return path.parents[2] / "inputs" / path.parent.name.removeprefix("y") / f"{path.stem}.txt"
 
 
 def run(day_file: str, part1: Part, part2: Part) -> None:

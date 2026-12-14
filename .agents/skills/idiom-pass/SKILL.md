@@ -12,7 +12,7 @@ neither **new** nor **reach** here, though it is fair game as a comparison.
 | Language | Days                      | Harness       | Lint candidates                        |
 | -------- | ------------------------- | ------------- | -------------------------------------- |
 | Rust     | `rust/*/src/bin/dayNN.rs` | `rust/aoc/`   | `make pedantic YEAR=YYYY DAY=N`        |
-| Python   | `python/*/dayNN.py`       | `python/aoc/` | `ruff check --select ALL` on the day   |
+| Python   | `python/y*/dayNN.py`      | `python/aoc/` | `ruff check --select ALL` on the day   |
 | Go       | `go/*/dayNN/*.go`         | `go/aoc/`     | `golangci-lint run -E gocritic,revive` |
 
 Python's and Go's run from their directory, the Python one through `uv run --locked`.

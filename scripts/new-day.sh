@@ -32,6 +32,7 @@ scaffold() {
 		return
 	fi
 	template=$(<"$1") || exit 1
+	template=${template//dayNN/day$padded}
 	template=${template//DayNN/Day$padded}
 	mkdir -p "${dest%/*}" || exit 1
 	echo "${template//DAYNUM/$n}" >"$dest" || exit 1
@@ -49,7 +50,10 @@ case $lang in
 		scaffold "$templates/day.rs" "$root/rust/$year/src/bin/day$padded.rs"
 		;;
 	python)
-		scaffold "$templates/day.py.tmpl" "$root/python/$year/day$padded.py"
+		pkg=$root/python/y$year
+		mkdir -p "$pkg" && : >>"$pkg/__init__.py" || exit 1
+		scaffold "$templates/day.py.tmpl" "$pkg/day$padded.py"
+		scaffold "$templates/test_day.py.tmpl" "$pkg/test_day$padded.py"
 		;;
 	*)
 		echo "unknown language: $lang" >&2

@@ -2,16 +2,18 @@
 
 PY = cd python && uv run --locked
 
+# A year is a package, y<year>: a module name can't start with a digit.
 # scope: nothing = every year, YEAR = one year, YEAR + DAY = one day.
-py_scope = $(if $(DAY),$(YEAR)/day$(pad).py,$(if $(year_set),$(YEAR),.))
+py_scope = $(if $(DAY),y$(YEAR)/day$(pad).py y$(YEAR)/test_day$(pad).py,$(if $(year_set),y$(YEAR),.))
+py_tests = $(if $(DAY),y$(YEAR)/test_day$(pad).py,$(py_scope))
 
 .PHONY: run-python test-python typecheck-python lint-python clean-python
 
 run-python:
-	$(PY) python $(YEAR)/day$(pad).py
+	$(PY) python y$(YEAR)/day$(pad).py
 
 test-python:
-	$(PY) pytest $(py_scope)
+	$(PY) pytest $(py_tests)
 
 typecheck-python:
 	$(PY) ty check $(py_scope)

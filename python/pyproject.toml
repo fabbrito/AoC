@@ -52,7 +52,7 @@ ignore = ["PLR2004"]
 all = "error"
 
 [tool.pytest.ini_options]
-python_files = ["day*.py"]
+python_files = ["test_*.py"]
 addopts = ["--import-mode=importlib"]
 
 [dependency-groups]

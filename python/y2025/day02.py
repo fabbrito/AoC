@@ -4,12 +4,6 @@ import math
 
 import aoc
 
-EXAMPLE = (
-    "11-22,95-115,998-1012,1188511880-1188511890,222220-222224,"
-    "1698522-1698528,446443-446449,38593856-38593862,565653-565659,"
-    "824824821-824824827,2121212118-2121212124"
-)
-
 
 def ranges(puzzle: str) -> list[tuple[int, int]]:
     pairs = (token.split("-") for token in puzzle.strip().split(","))
@@ -41,14 +35,6 @@ def part2(puzzle: str) -> int:
                         found.add(number)
         total += sum(found)
     return total
-
-
-def test_p1() -> None:
-    assert part1(EXAMPLE) == 1227775554
-
-
-def test_p2() -> None:
-    assert part2(EXAMPLE) == 4174379265
 
 
 if __name__ == "__main__":

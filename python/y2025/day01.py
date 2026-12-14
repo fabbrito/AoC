@@ -5,19 +5,6 @@ from dataclasses import dataclass
 
 import aoc
 
-EXAMPLE = """\
-L68
-L30
-R48
-L5
-R60
-L55
-L1
-L99
-R14
-L82
-"""
-
 ROTATION = re.compile(r"^(?P<dir>[RL])(?P<amt>\d+)$")
 
 
@@ -58,14 +45,6 @@ def part1(puzzle: str) -> int:
 def part2(puzzle: str) -> int:
     safe = turn(puzzle)
     return safe.zeros_at_end + safe.zeros_during
-
-
-def test_p1() -> None:
-    assert part1(EXAMPLE) == 3
-
-
-def test_p2() -> None:
-    assert part2(EXAMPLE) == 6
 
 
 if __name__ == "__main__":

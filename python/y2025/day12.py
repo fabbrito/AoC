@@ -1,44 +1,8 @@
-"""Day 12: which regions can hold all their presents. Notes in day12.md."""
+"""Day 12: which regions can hold all their presents."""
 
 from dataclasses import dataclass
 
 import aoc
-
-EXAMPLE = """\
-0:
-###
-##.
-##.
-
-1:
-###
-##.
-.##
-
-2:
-.##
-###
-##.
-
-3:
-##.
-###
-##.
-
-4:
-###
-#..
-###
-
-5:
-###
-.#.
-###
-
-4x4: 0 0 0 0 2 0
-12x5: 1 0 1 0 2 2
-12x5: 1 0 1 0 3 2
-"""
 
 type Cell = tuple[int, int]
 type Shape = frozenset[Cell]
@@ -153,10 +117,6 @@ def part1(puzzle: str) -> int:
 
 def part2(puzzle: str) -> str:
     return "the last day has no part 2"
-
-
-def test_p1() -> None:
-    assert part1(EXAMPLE) == 2
 
 
 if __name__ == "__main__":

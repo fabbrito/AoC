@@ -7,7 +7,7 @@ inputs/2026/day01.txt     # puzzle input (gitignored), one for all languages
 rust/                     # Cargo workspace, one crate per year
   2026/src/bin/day01.rs
 python/                   # uv project
-  2026/day01.py
+  y2026/day01.py          # + test_day01.py; a package, so tests can import it
 <lang>/aoc/               # harness: reads the input, prints both parts
 <lang>/templates/         # day scaffold
 <lang>/solve.mk           # run, test, lint behind the root Makefile

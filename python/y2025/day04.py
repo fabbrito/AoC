@@ -2,19 +2,6 @@
 
 import aoc
 
-EXAMPLE = """\
-..@@.@@@@.
-@@@.@.@.@@
-@@@@@.@.@@
-@.@@@@..@.
-@@.@@@@.@@
-.@@@@@@@.@
-.@.@.@.@@@
-@.@@@.@@@@
-.@@@@@@@@.
-@.@.@@@.@.
-"""
-
 DIRECTIONS = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
 
 type Cell = tuple[int, int]
@@ -44,14 +31,6 @@ def part2(puzzle: str) -> int:
         grid -= reachable
         removed += len(reachable)
     return removed
-
-
-def test_p1() -> None:
-    assert part1(EXAMPLE) == 13
-
-
-def test_p2() -> None:
-    assert part2(EXAMPLE) == 43
 
 
 if __name__ == "__main__":

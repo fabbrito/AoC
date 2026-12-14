@@ -4,17 +4,6 @@ from itertools import combinations_with_replacement
 
 import aoc
 
-EXAMPLE = """\
-7,1
-11,1
-11,7
-9,7
-9,5
-2,5
-2,3
-7,3
-"""
-
 type Coords = tuple[int, int]
 
 
@@ -54,14 +43,6 @@ def part2(puzzle: str) -> int:
         if not crossed:
             return size
     raise ValueError("No valid rectangle found")
-
-
-def test_p1() -> None:
-    assert part1(EXAMPLE) == 50
-
-
-def test_p2() -> None:
-    assert part2(EXAMPLE) == 24
 
 
 if __name__ == "__main__":
