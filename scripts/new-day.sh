@@ -46,7 +46,7 @@ scaffold() {
 
 templates=$root/$lang/templates
 
-# A Rust year is a crate and a workspace member; dprint sorts the list later.
+# A Rust year is a crate and a workspace member.
 new_crate() {
 	local workspace manifest
 	workspace=$(<"$root/rust/Cargo.toml") || exit 1
@@ -61,10 +61,18 @@ new_crate() {
 	echo "created: crate aoc$year"
 }
 
+# The gate wants the members sorted and the lock naming every one. Both are
+# no-ops on a settled workspace, so they run each time: a rerun heals.
+settle_workspace() {
+	(cd "$root" && dprint fmt rust/Cargo.toml) || exit 1
+	(cd "$root/rust" && cargo metadata --format-version 1 >/dev/null) || exit 1
+}
+
 case $lang in
 	rust)
 		[[ -d $root/rust/y$year ]] || new_crate
 		scaffold "$templates/day.rs" "$root/rust/y$year/src/bin/day$padded.rs"
+		settle_workspace
 		;;
 	python)
 		pkg=$root/python/y$year

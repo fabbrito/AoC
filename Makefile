@@ -39,7 +39,7 @@ pad = $(shell printf '%02d' $(patsubst 0%,%,$(DAY)))
 given = $(filter command line environment,$(origin $(1)))
 year_set = $(call given,YEAR)
 # Nothing passed is every language; L, YEAR or DAY is one, rust unless L.
-langs = $(if $(call given,L)$(year_set)$(DAY),$(L),$(LANGS))
+selected = $(if $(call given,L)$(year_set)$(DAY),$(L),$(LANGS))
 
 include rust/solve.mk python/solve.mk go/solve.mk
 
@@ -71,14 +71,14 @@ day: need-day ## scaffold a day - DAY required
 
 run: need-day run-$(L) ## run one day, optimised - DAY required
 
-test: $(addprefix test-,$(langs)) ## tests - by hand, never in the gate
+test: $(addprefix test-,$(selected)) ## tests - by hand, never in the gate
 
 ##@ Quality
 
-typecheck: $(addprefix typecheck-,$(langs)) ## types only, no lints
+typecheck: $(addprefix typecheck-,$(selected)) ## types only, no lints
 
 # Not a lane: too slow to sit between you and a commit, so it rides here,
 # after the gate.
-lint: check $(addprefix lint-,$(langs)) ## the gate's lanes, then each language's lints
+lint: check $(addprefix lint-,$(selected)) ## the gate's lanes, then each language's lints
 
-clean: $(addprefix clean-,$(langs)) ## drop build output and caches
+clean: $(addprefix clean-,$(selected)) ## drop build output and caches

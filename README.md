@@ -12,7 +12,7 @@ python/                   # uv project
 go/                       # one module
   y2026/day01/main.go     # + main_test.go
 <lang>/aoc/               # harness: input, both parts, shared helpers
-<lang>/templates/         # day scaffold
+<lang>/templates/         # a new day's files
 <lang>/solve.mk           # run, test, lint behind the root Makefile
 scripts/new-day.sh
 .agents/skills/           # tutor, idiom-pass

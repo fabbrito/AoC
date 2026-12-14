@@ -16,8 +16,8 @@ _Avoid_: problem, challenge
 **Input**: The data the site gives me for a **Day**, the same for every language. Never committed.
 _Avoid_: puzzle, data file
 
-**Example**: A sample from the puzzle text whose answer the text states; what a **Day**'s tests
-check. _Avoid_: test input, sample
+**Example**: A case from the puzzle text whose answer the text states; what a **Day**'s tests check.
+_Avoid_: test input, sample
 
 **Answer**: What a **Part** yields for the **Input**. _Avoid_: result, solution
 

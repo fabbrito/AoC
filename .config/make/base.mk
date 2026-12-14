@@ -48,10 +48,10 @@ upgrade: bump fmt check ## bump every pin and dependency, then format and check
 
 bump: upgrade-guard bump-mise
 
-# --bump: a pin is exact. --local: not the global config's. prune is global:
+# --bump: a pin is exact. --no-global: not the global config's. prune is global:
 # every version no tracked config pins goes, not after prune_after's grace.
 bump-mise:
-	mise upgrade --bump --local
+	mise upgrade --bump --no-global
 	mise prune -y -q
 
 # The diff is the bumps: untracked files are in no diff. One line - a `test ... ||`
