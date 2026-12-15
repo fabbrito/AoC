@@ -1,4 +1,0 @@
-# Python lane: uv only. Python itself (python/.python-version), ruff, ty and
-# pytest are uv's, pinned by python/uv.lock.
-[tools]
-uv = "0.13.14"
