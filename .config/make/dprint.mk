@@ -9,11 +9,18 @@ fmt::
 
 # The plugins move together, so they are one bump. --reload: the registry, not
 # the cache. --minimum-dependency-age: the day mise.toml's minimum_release_age
-# holds to. The first run may move a URL plugin to npm:@dprint/<name>, the same
-# plugin at a newer version.
-.PHONY: bump-dprint
+# holds to - which only npm plugins carry, so dprint.json ships them, never a
+# URL.
+.PHONY: bump-dprint preview-dprint
 
 bump: bump-dprint
 
+preview: preview-dprint
+
 bump-dprint:
 	dprint config update --yes --reload=plugins --minimum-dependency-age P1D
+
+# The dry run prints the whole new config after the list: the list alone.
+preview-dprint:
+	@NO_COLOR=1 dprint config update --dry-run --minimum-dependency-age P1D 2>&1 | \
+		sed -n '/^Would update/p'

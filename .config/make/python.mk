@@ -1,6 +1,6 @@
 # Python lane, this repo's own: python.yml's commands over all of python/.
-# ruff and ty come from uv.lock; --locked fails on a stale lock instead of
-# rewriting it.
+# uv is the machine's; Python, ruff and ty are uv.lock's. --locked fails on
+# a stale lock instead of rewriting it.
 
 # mise exec: PATH was read before mise install.
 deps::
@@ -15,10 +15,16 @@ fmt::
 	cd python && uv run --locked ruff format .
 	cd python && uv run --locked ruff check --fix .
 
-# The day's cooldown is pyproject.toml's exclude-newer.
-.PHONY: bump-uv
+# The lock moves, pyproject.toml's floors stay. The day is pyproject.toml's:
+# [tool.uv] exclude-newer = "1 day" - uv holds a younger release.
+.PHONY: bump-python preview-python
 
-bump: bump-uv
+bump: bump-python
 
-bump-uv:
+preview: preview-python
+
+bump-python:
 	cd python && uv sync --upgrade
+
+preview-python:
+	cd python && uv lock --upgrade --dry-run

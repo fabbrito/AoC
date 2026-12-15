@@ -10,7 +10,7 @@ include .config/make/python.mk
 include .config/make/go.mk
 
 # base.mk's upgrade stops at check; a bump here must pass the tests too.
-upgrade: test
+upgrade: $(if $(APPLY),test)
 
 .DEFAULT_GOAL := help # base.mk defines `deps` first
 

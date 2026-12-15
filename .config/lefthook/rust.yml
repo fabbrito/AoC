@@ -1,6 +1,6 @@
 # templates/rust: copy to .config/lefthook/rust.yml, list it under `extends:`.
-# Rust is a system requirement (rustup, stable), not mise's: mise pins only the
-# cargo subcommand `make upgrade` runs.
+# Rust is rustup's, pinned in rust-toolchain.toml - not mise's mise.toml, which
+# pins only the cargo subcommand `make upgrade` runs.
 #
 # Whole tree, not the staged paths: cargo cannot compile a half-staged file,
 # and a formatted crate can still fail to build against an unformatted one.
