@@ -7,15 +7,16 @@ import (
 )
 
 const colors = "roygbv"
+const ncolors = len(colors)
 
 // jump is the distance from colour index cur to the next waypoint of colour index next.
 func jump(cur, next int) int {
-	return (next-cur+5)%6 + 1
+	return (next-cur+ncolors-1)%ncolors + 1
 }
 
 // bags counts the program's instructions per colour index.
-func bags(program string) [6]int {
-	var n [6]int
+func bags(program string) [ncolors]int {
+	var n [ncolors]int
 	for _, c := range program {
 		n[strings.IndexRune(colors, c)]++
 	}
@@ -35,8 +36,8 @@ func part1(input string) int {
 func part2(input string) int {
 	bag := bags(strings.TrimSpace(input))
 	cur, total := 0, 0 // robot starts on red
-	for k := range 6 {
-		next := (6 - k) % 6 // drain bags r, v, b, g, y, o
+	for k := range ncolors {
+		next := (ncolors - k) % ncolors
 		for range bag[next] {
 			total += jump(cur, next)
 			cur = next
