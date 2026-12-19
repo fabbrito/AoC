@@ -11,7 +11,7 @@ rust_scope = $(if $(DAY),-p aoc$(YEAR) --bin day$(pad),$(if $(year_set),-p aoc$(
 rust_lint_scope = $(rust_scope) $(if $(DAY),--profile test,--all-targets)
 
 # Not adopted (yet): nursery is unstable, and the other three each cost more
-# ceremony than they buy in a puzzle. Advisory - see the `pedantic` target.
+# ceremony than they buy in a puzzle. Advisory - see the `lint-pedantic` target.
 ADVISORY = -W clippy::nursery \
            -W clippy::arithmetic_side_effects \
            -W clippy::as_conversions \
@@ -19,7 +19,7 @@ ADVISORY = -W clippy::nursery \
            -W clippy::cast_possible_truncation \
            -W clippy::cast_sign_loss
 
-.PHONY: run-rust test-rust typecheck-rust lint-rust clean-rust pedantic
+.PHONY: run-rust test-rust typecheck-rust lint-rust lint-pedantic-rust clean-rust
 
 run-rust:
 	$(CARGO) run --release $(rust_scope)
@@ -35,11 +35,10 @@ typecheck-rust:
 lint-rust:
 	$(CARGO) clippy $(rust_lint_scope) -- -D warnings
 
-##@ Rust
-
 # Advisory only - it flags plenty that is fine in a puzzle. Mine it for
 # candidates after a day lands; promote a rule by moving it into Cargo.toml.
-pedantic: ## rust: the lints make lint does not deny - advisory
+lint-pedantic-rust:
+	@echo 'pedantic: rust: running advisory clippy'
 	$(CARGO) clippy $(rust_lint_scope) -- $(ADVISORY)
 
 clean-rust:

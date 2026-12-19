@@ -8,7 +8,7 @@ PY = cd python && uv run --locked
 py_scope = $(if $(DAY),y$(YEAR)/day$(pad).py y$(YEAR)/test_day$(pad).py,$(if $(year_set),y$(YEAR),.))
 py_tests = $(if $(DAY),y$(YEAR)/test_day$(pad).py,$(py_scope))
 
-.PHONY: run-python test-python typecheck-python lint-python clean-python
+.PHONY: run-python test-python typecheck-python lint-python lint-pedantic-python clean-python
 
 run-python:
 	$(PY) python y$(YEAR)/day$(pad).py
@@ -19,8 +19,14 @@ test-python:
 typecheck-python:
 	$(PY) ty check $(py_scope)
 
-# Nothing past the gate's ruff.
-lint-python: ;
+lint-python:
+	$(PY) ruff check $(py_scope)
+
+lint-pedantic-python:
+	@if [[ -n '$(L)' ]]; then \
+		echo 'pedantic: python: no pedantic lints configured' >&2; exit 1; fi
+	@echo 'pedantic: python: no pedantic lints configured (skipped)'
 
 clean-python:
-	shopt -s globstar nullglob; rm -rf python/.pytest_cache python/.ruff_cache python/**/__pycache__
+	shopt -s globstar nullglob && \
+		rm -rf python/.pytest_cache python/.ruff_cache python/**/__pycache__

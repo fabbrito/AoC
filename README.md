@@ -34,14 +34,15 @@ Older years came from earlier repos of mine; the agent ported them to the shared
 ## A day here
 
 ```sh
-make day L=go DAY=3       # new files, and an empty inputs/y2026/day03.txt
-                          # paste the input, then talk it through with the tutor
-make test L=go DAY=3      # examples green?
-                          # /idiom-pass
-make run L=go DAY=3       # the answers
+make day L=go YEAR=2026 DAY=3   # new files, and an empty inputs/y2026/day03.txt
+                               # paste the input, then talk it through with the tutor
+make test L=go YEAR=2026 DAY=3  # examples green?
+                               # /idiom-pass
+make run L=go YEAR=2026 DAY=3   # the answers
 ```
 
-`L` is `rust` (default), `python` or `go`. `YEAR` defaults to 2026. `make help` lists the rest.
+`L` is `rust`, `python` or `go`. `YEAR` and `DAY` have no defaults. `make check` / `make fmt` cover
+the whole repo; `make help` lists the rest.
 
 ## Make it yours
 

@@ -30,4 +30,7 @@ on `PATH` and fail without it — never a system copy. The hooks grade what is s
 `make fmt` the whole tree, and a missing tool fails rather than skips. Tests and the slower lints
 (clippy, golangci-lint) are not lanes: `make test`, `make lint`, by hand.
 
-`make day|run|test L=rust|python|go YEAR= DAY=`; `L` defaults to rust.
+`make day|run` needs `L=rust|python|go YEAR= DAY=`. `make test|typecheck|lint|lint-pedantic` scope
+with `L`, `YEAR`, `DAY` (no defaults). `make check` and `make fmt` cover the whole repo.
+
+`make clean` clears all languages.

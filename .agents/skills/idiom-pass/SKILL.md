@@ -11,7 +11,7 @@ neither **new** nor **reach** here, though it is fair game as a comparison.
 
 | Language | Days                       | Harness       | Lint candidates                                          |
 | -------- | -------------------------- | ------------- | -------------------------------------------------------- |
-| Rust     | `rust/y*/src/bin/dayNN.rs` | `rust/aoc/`   | `make pedantic YEAR=YYYY DAY=N`                          |
+| Rust     | `rust/y*/src/bin/dayNN.rs` | `rust/aoc/`   | `make lint-pedantic L=rust YEAR=YYYY DAY=N`              |
 | Python   | `python/y*/dayNN.py`       | `python/aoc/` | `ruff check --select ALL` on the day                     |
 | Go       | `go/y*/dayNN/main.go`      | `go/aoc/`     | `golangci-lint run -E cyclop,gocognit,nestif,perfsprint` |
 
