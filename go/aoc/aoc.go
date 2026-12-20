@@ -43,6 +43,16 @@ func Lines(input string) []string {
 
 var integer = regexp.MustCompile(`-?\d+`)
 
+// MustAtoi is strconv.Atoi for parsing, where a failure means the parse is
+// wrong. Panics on a number too big for an int or on anything not a number.
+func MustAtoi(s string) int {
+	n, err := strconv.Atoi(s)
+	if err != nil {
+		panic(err)
+	}
+	return n
+}
+
 // Ints is every integer in s, in order, whatever separates them. A dash right
 // before a digit is a minus sign. Panics on a number too big for an int: the
 // parse is wrong, and half an answer is worse than none.
@@ -50,11 +60,7 @@ func Ints(s string) []int {
 	words := integer.FindAllString(s, -1)
 	numbers := make([]int, len(words))
 	for i, word := range words {
-		n, err := strconv.Atoi(word)
-		if err != nil {
-			panic(err)
-		}
-		numbers[i] = n
+		numbers[i] = MustAtoi(word)
 	}
 	return numbers
 }

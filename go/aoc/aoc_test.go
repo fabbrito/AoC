@@ -12,6 +12,18 @@ func TestInts(t *testing.T) {
 	}
 }
 
+func TestMustAtoi(t *testing.T) {
+	if got, want := MustAtoi("-42"), -42; got != want {
+		t.Errorf("MustAtoi = %d, want %d", got, want)
+	}
+	defer func() {
+		if recover() == nil {
+			t.Error("MustAtoi did not panic on junk")
+		}
+	}()
+	MustAtoi("x")
+}
+
 func TestQueueOrder(t *testing.T) {
 	var q Queue[string]
 	q.Push("b", 2)

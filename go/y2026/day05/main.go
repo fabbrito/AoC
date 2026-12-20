@@ -37,26 +37,18 @@ func parseButtons(input string) []button {
 		case body == "bksp":
 			b = button{kind: backspace}
 		case strings.HasPrefix(body, "*"):
-			b = button{kind: multiply, a: mustAtoi(body[1:])}
+			b = button{kind: multiply, a: aoc.MustAtoi(body[1:])}
 		case strings.HasPrefix(body, "/"):
-			b = button{kind: divide, a: mustAtoi(body[1:])}
+			b = button{kind: divide, a: aoc.MustAtoi(body[1:])}
 		case strings.Contains(body, "->"):
 			from, to, _ := strings.Cut(body, "->")
-			b = button{kind: replace, a: mustAtoi(from), b: mustAtoi(to)}
+			b = button{kind: replace, a: aoc.MustAtoi(from), b: aoc.MustAtoi(to)}
 		default:
-			b = button{kind: appendDigit, a: mustAtoi(body)}
+			b = button{kind: appendDigit, a: aoc.MustAtoi(body)}
 		}
 		buttons = append(buttons, b)
 	}
 	return buttons
-}
-
-func mustAtoi(s string) int {
-	n, err := strconv.Atoi(s)
-	if err != nil {
-		panic(err)
-	}
-	return n
 }
 
 func (b button) apply(value int) int {
@@ -68,9 +60,9 @@ func (b button) apply(value int) int {
 	case divide:
 		value /= b.a
 	case replace:
-		value = mustAtoi(strings.ReplaceAll(strconv.Itoa(value), strconv.Itoa(b.a), strconv.Itoa(b.b)))
+		value = aoc.MustAtoi(strings.ReplaceAll(strconv.Itoa(value), strconv.Itoa(b.a), strconv.Itoa(b.b)))
 	case octal:
-		value = mustAtoi(strconv.FormatInt(int64(value), 8))
+		value = aoc.MustAtoi(strconv.FormatInt(int64(value), 8))
 	case backspace:
 		value /= 10
 	}
